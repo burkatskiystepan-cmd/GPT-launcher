@@ -1,0 +1,53 @@
+
+name: GPT Launcher Developer
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-launcher:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download GPT Launcher source
+        uses: actions/checkout@v4
+
+      - name: Download Amethyst launcher
+        uses: actions/checkout@v4
+        with:
+          repository: AngelAuraMC/Amethyst-Android
+          ref: v3_openjdk
+          path: Amethyst-Android
+          submodules: recursive
+
+      - name: Run Claude Code
+        uses: anthropics/claude-code-base-action@beta
+        with:
+          prompt: |
+            You are the lead Android developer of GPT Launcher.
+
+            Create a real, working Minecraft Java launcher for Android.
+            Use Amethyst-Android as the technical foundation.
+
+            Requirements:
+            - App name: GPT Launcher
+            - Target Minecraft Java Edition 1.20.1
+            - Support Fabric mods
+            - Support downloading Minecraft versions
+            - Support Java runtime management
+            - Support RAM settings
+            - Support game launching
+            - Create a clean modern Android interface
+            - Keep the existing launcher engine functional.
+            - Do not make a fake UI prototype.
+            - Inspect the source code before editing.
+            - Fix compilation errors.
+            - Build a working APK.
+
+            Work inside the Amethyst-Android directory.
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_args: "--max-turns 20"
+
